@@ -1,12 +1,16 @@
+# =========================
 # Python
+# =========================
 __pycache__/
 *.py[cod]
 *$py.class
 *.so
 .Python
+
+# Build / distribution
 build/
-develop-eggs/
 dist/
+develop-eggs/
 downloads/
 eggs/
 .eggs/
@@ -20,44 +24,64 @@ wheels/
 .installed.cfg
 *.egg
 
+# =========================
 # Django
+# =========================
 *.log
 local_settings.py
+
+# Database (local only)
 db.sqlite3
 db.sqlite3-journal
-/media
-/staticfiles
 
-# Virtual Environment
+# Media & collected static (generated)
+media/
+staticfiles/
+
+# =========================
+# Virtual Environments
+# =========================
 venv/
 env/
 ENV/
-.venv
+.venv/
 
-# IDE
+# =========================
+# IDE / Editor
+# =========================
 .vscode/
 .idea/
 *.swp
 *.swo
 *~
 
-# OS
+# =========================
+# OS files
+# =========================
 .DS_Store
 Thumbs.db
 
+# =========================
 # Environment variables
+# =========================
 .env
 .env.local
 
-# Coverage
+# =========================
+# Coverage / Testing
+# =========================
 htmlcov/
 .coverage
 .coverage.*
 coverage.xml
 *.cover
 
+# =========================
 # Jupyter
-.ipynb_checkpoints
+# =========================
+.ipynb_checkpoints/
 
-# pyenv
+# =========================
+# Pyenv
+# =========================
 .python-version
