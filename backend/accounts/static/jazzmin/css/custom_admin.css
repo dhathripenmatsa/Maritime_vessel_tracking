@@ -1,0 +1,80 @@
+/* Project-specific admin CSS for Maritime login (accounts app static) */
+
+.maritime-outer-card {
+  background: rgba(255,255,255,0.98);
+  border-radius: 22px;
+  padding: 48px 36px;
+  max-width: 760px;
+  width: 100%;
+  box-shadow: 0 40px 120px rgba(10,25,35,0.18);
+  text-align: center;
+}
+
+.maritime-outer-card .ship-icon {
+  width: 76px;
+  height: 76px;
+  display: inline-block;
+  margin-bottom: 18px;
+  border-radius: 14px;
+  background: linear-gradient(135deg,#0a4d68,#05bfdb);
+  color: #fff;
+  font-size: 34px;
+  line-height: 76px;
+}
+
+.maritime-title {
+  font-size: 26px;
+  color: #0b3b4a;
+  font-weight: 800;
+  text-shadow: 0 6px 18px rgba(5, 191, 219, 0.08);
+  margin-bottom: 22px;
+}
+
+.maritime-form-card {
+  background: #fff;
+  border-radius: 16px;
+  padding: 26px;
+  max-width: 420px;
+  margin: 0 auto;
+  box-shadow: 0 16px 40px rgba(8,20,30,0.06);
+}
+
+.maritime-form-card input[type="text"],
+.maritime-form-card input[type="password"],
+.maritime-form-card input[type="email"] {
+  width: 100%;
+  padding: 12px 14px 12px 14px;
+  border-radius: 8px;
+  border: 1px solid rgba(15,50,60,0.08);
+  background: #fbfdfe;
+  margin-bottom: 12px;
+  font-size: 0.98rem;
+}
+
+.maritime-form-card input:focus {
+  outline: none;
+  border-color: rgba(5,191,219,0.9);
+  box-shadow: 0 8px 24px rgba(5,191,219,0.06);
+}
+
+.maritime-form-card .submit-row input[type="submit"],
+.maritime-form-card button[type="submit"] {
+  width: 100%;
+  padding: 12px 16px;
+  border-radius: 10px;
+  border: none;
+  background: linear-gradient(90deg, #0b7f96 0%, #05bfdb 100%);
+  color: #fff;
+  font-weight: 700;
+  box-shadow: 0 14px 40px rgba(5,191,219,0.12);
+  cursor: pointer;
+}
+
+.messages .error, .alert-danger, .module .error, .errornote {
+  background: linear-gradient(90deg,#e05344,#e57a5a);
+  color: #fff;
+  border-radius: 8px;
+  padding: 14px 16px;
+  margin-bottom: 12px;
+  box-shadow: 0 10px 30px rgba(224,90,80,0.12);
+}
