@@ -1,4 +1,5 @@
 from pathlib import Path
+from datetime import timedelta
 
 BASE_DIR = Path(__file__).resolve().parent.parent
 
@@ -13,21 +14,28 @@ ALLOWED_HOSTS = []
 # APPLICATIONS
 # ======================
 INSTALLED_APPS = [
-    "jazzmin",                       # ⭐ modern admin UI
+    "corsheaders",                  # CORS
+    "jazzmin",                      # Admin UI
+
     "django.contrib.admin",
     "django.contrib.auth",
     "django.contrib.contenttypes",
     "django.contrib.sessions",
     "django.contrib.messages",
     "django.contrib.staticfiles",
-    
-    "rest_framework",                # Django REST Framework
-    "rest_framework_simplejwt",     # JWT authentication
 
-    "accounts",                      # your app
+    "rest_framework",
+    "rest_framework_simplejwt",
+
+    "accounts",
 ]
 
+
+# ======================
+# MIDDLEWARE
+# ======================
 MIDDLEWARE = [
+    "corsheaders.middleware.CorsMiddleware",   # MUST be first
     "django.middleware.security.SecurityMiddleware",
     "django.contrib.sessions.middleware.SessionMiddleware",
     "django.middleware.common.CommonMiddleware",
@@ -37,8 +45,13 @@ MIDDLEWARE = [
     "django.middleware.clickjacking.XFrameOptionsMiddleware",
 ]
 
+
 ROOT_URLCONF = "maritime_backend.urls"
 
+
+# ======================
+# TEMPLATES
+# ======================
 TEMPLATES = [
     {
         "BACKEND": "django.template.backends.django.DjangoTemplates",
@@ -70,7 +83,7 @@ DATABASES = {
 
 
 # ======================
-# PASSWORDS
+# PASSWORD VALIDATION
 # ======================
 AUTH_PASSWORD_VALIDATORS = [
     {"NAME": "django.contrib.auth.password_validation.UserAttributeSimilarityValidator"},
@@ -80,8 +93,10 @@ AUTH_PASSWORD_VALIDATORS = [
 ]
 
 
+# ======================
+# INTERNATIONALIZATION
+# ======================
 LANGUAGE_CODE = "en-us"
-
 TIME_ZONE = "Asia/Kolkata"
 
 USE_I18N = True
@@ -96,64 +111,37 @@ STATIC_ROOT = BASE_DIR / "staticfiles"
 
 DEFAULT_AUTO_FIELD = "django.db.models.BigAutoField"
 
+
 # ======================
-# LOGIN/LOGOUT REDIRECT
+# AUTH REDIRECTS
 # ======================
 LOGIN_REDIRECT_URL = "/admin/"
 LOGIN_URL = "/accounts/login/"
 LOGOUT_REDIRECT_URL = "/accounts/login/"
 
-# Admin site settings
-ADMIN_SITE_HEADER = "Maritime Control Panel"
-ADMIN_SITE_TITLE = "Maritime Admin"
-ADMIN_INDEX_TITLE = "Welcome to Maritime Control Panel"
 
 # ======================
-# EMAIL CONFIGURATION
+# EMAIL (DEV)
 # ======================
-# For development, use console backend (emails print to console)
-# For production, configure SMTP settings below
-EMAIL_BACKEND = "django.core.mail.backends.console.EmailBackend"  # Development - emails print to console
-
-# For production, uncomment and configure these:
-# EMAIL_BACKEND = "django.core.mail.backends.smtp.EmailBackend"
-# EMAIL_HOST = "smtp.gmail.com"
-# EMAIL_PORT = 587
-# EMAIL_USE_TLS = True
-# EMAIL_HOST_USER = "your-email@gmail.com"
-# EMAIL_HOST_PASSWORD = "your-app-password"  # Use App Password, not regular password
-
+EMAIL_BACKEND = "django.core.mail.backends.console.EmailBackend"
 DEFAULT_FROM_EMAIL = "noreply@maritime-platform.com"
 SERVER_EMAIL = "noreply@maritime-platform.com"
 
-# ======================
-# GOOGLE OAUTH CONFIGURATION
-# ======================
-# To enable Google OAuth:
-# 1. Go to https://console.cloud.google.com/
-# 2. Create a new project or select existing
-# 3. Enable Google+ API
-# 4. Create OAuth 2.0 credentials
-# 5. Add authorized redirect URI: http://127.0.0.1:8001/accounts/google/callback/
-# 6. Copy Client ID and Client Secret below
-GOOGLE_OAUTH2_CLIENT_ID = None  # Set your Google Client ID here
-GOOGLE_OAUTH2_CLIENT_SECRET = None  # Set your Google Client Secret here
-
 
 # ======================
-# 🎨 JAZZMIN ADMIN UI
+# JAZZMIN ADMIN UI
 # ======================
 JAZZMIN_SETTINGS = {
     "site_title": "Maritime Admin",
     "site_header": "Maritime Analytics Platform",
     "site_brand": "🚢 Maritime System",
-    "welcome_sign": "Welcome to Maritime Control Panel - Track Vessels, Analyze Ports, Ensure Safety",
+    "welcome_sign": "Welcome to Maritime Control Panel",
     "copyright": "Maritime Analytics Platform © 2026",
 
     "search_model": ["auth.User"],
 
     "topmenu_links": [
-        {"name": "Dashboard", "url": "admin:index", "permissions": ["auth.view_user"]},
+        {"name": "Dashboard", "url": "admin:index"},
         {"name": "Home", "url": "/", "new_window": False},
         {"model": "auth.User"},
     ],
@@ -164,44 +152,50 @@ JAZZMIN_SETTINGS = {
         "auth.Group": "fas fa-users",
     },
 
-    "site_logo_classes": "img-circle",
-    
-    "custom_css": None,
-    "custom_js": None,
-    
-    "show_ui_builder": False,
-    
-    "changeform_format": "horizontal_tabs",
-    "changeform_format_overrides": {
-        "auth.user": "collapsible",
-        "auth.group": "vertical_tabs",
-    },
-
     "theme": "darkly",
-    
     "navigation_expanded": True,
-    "hide_apps": [],
-    "hide_models": [],
 }
 
+
 # ======================
-# REST FRAMEWORK & JWT
+# REST FRAMEWORK & JWT  ✅ FIXED
 # ======================
 REST_FRAMEWORK = {
-    'DEFAULT_AUTHENTICATION_CLASSES': (
-        'rest_framework_simplejwt.authentication.JWTAuthentication',
-        'rest_framework.authentication.SessionAuthentication',
+    "DEFAULT_AUTHENTICATION_CLASSES": (
+        "rest_framework_simplejwt.authentication.JWTAuthentication",
     ),
-    'DEFAULT_PERMISSION_CLASSES': (
-        'rest_framework.permissions.IsAuthenticated',
+    "DEFAULT_PERMISSION_CLASSES": (
+        "rest_framework.permissions.AllowAny",
     ),
 }
-
-from datetime import timedelta
 
 SIMPLE_JWT = {
-    'ACCESS_TOKEN_LIFETIME': timedelta(hours=1),
-    'REFRESH_TOKEN_LIFETIME': timedelta(days=7),
-    'ROTATE_REFRESH_TOKENS': True,
-    'BLACKLIST_AFTER_ROTATION': True,
+    "ACCESS_TOKEN_LIFETIME": timedelta(hours=1),
+    "REFRESH_TOKEN_LIFETIME": timedelta(days=7),
+    "ROTATE_REFRESH_TOKENS": True,
+    "BLACKLIST_AFTER_ROTATION": True,
 }
+
+
+# ======================
+# CORS CONFIGURATION
+# ======================
+CORS_ALLOW_ALL_ORIGINS = True
+
+CORS_ALLOW_METHODS = [
+    "DELETE",
+    "GET",
+    "OPTIONS",
+    "PATCH",
+    "POST",
+    "PUT",
+]
+
+CORS_ALLOW_HEADERS = [
+    "accept",
+    "authorization",
+    "content-type",
+    "user-agent",
+    "x-csrftoken",
+    "x-requested-with",
+]
