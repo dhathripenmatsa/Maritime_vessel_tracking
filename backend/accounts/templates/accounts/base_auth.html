@@ -1,0 +1,30 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>{% block title %}Maritime Auth{% endblock %}</title>
+
+    <link rel="stylesheet" href="{% static 'accounts/css/auth.css' %}">
+</head>
+<body>
+
+<div class="auth-wrapper">
+
+    <!-- LEFT IMAGE -->
+    <div class="auth-image">
+        <div class="overlay">
+            <h1>Maritime Safety & Analytics</h1>
+            <p>Real-time vessel tracking & port intelligence</p>
+        </div>
+    </div>
+
+    <!-- RIGHT FORM -->
+    <div class="auth-form">
+        {% block content %}{% endblock %}
+    </div>
+
+</div>
+
+</body>
+</html>
