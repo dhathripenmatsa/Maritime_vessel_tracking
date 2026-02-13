@@ -20,3 +20,91 @@ node_modules/
 
 # OS
 .DS_Store
+# =========================
+# Python
+# =========================
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+
+# Build / distribution
+build/
+dist/
+develop-eggs/
+downloads/
+eggs/
+.eggs/
+lib/
+lib64/
+parts/
+sdist/
+var/
+wheels/
+*.egg-info/
+.installed.cfg
+*.egg
+
+# =========================
+# Django
+# =========================
+*.log
+local_settings.py
+
+# Database (local only)
+db.sqlite3
+db.sqlite3-journal
+
+# Media & collected static (generated)
+media/
+staticfiles/
+
+# =========================
+# Virtual Environments
+# =========================
+venv/
+env/
+ENV/
+.venv/
+
+# =========================
+# IDE / Editor
+# =========================
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# =========================
+# OS files
+# =========================
+.DS_Store
+Thumbs.db
+
+# =========================
+# Environment variables
+# =========================
+.env
+.env.local
+
+# =========================
+# Coverage / Testing
+# =========================
+htmlcov/
+.coverage
+.coverage.*
+coverage.xml
+*.cover
+
+# =========================
+# Jupyter
+# =========================
+.ipynb_checkpoints/
+
+# =========================
+# Pyenv
+# =========================
+.python-version
+node_modules
