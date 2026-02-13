@@ -1,0 +1,109 @@
+.playback-controls {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 16px;
+  background: white;
+  border-radius: 8px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+
+.time-display {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.time-display span {
+  font-family: 'Monaco', 'Courier New', monospace;
+  font-size: 0.9rem;
+  color: #2c3e50;
+  min-width: 70px;
+}
+
+.progress-bar {
+  flex: 1;
+  height: 6px;
+  background: #ecf0f1;
+  border-radius: 3px;
+  overflow: hidden;
+}
+
+.progress-fill {
+  height: 100%;
+  background: linear-gradient(90deg, #3498db, #2ecc71);
+  transition: width 0.3s ease;
+}
+
+.control-buttons {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 8px;
+}
+
+.control-btn {
+  width: 40px;
+  height: 40px;
+  border: none;
+  border-radius: 50%;
+  background: #f8f9fa;
+  color: #2c3e50;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1rem;
+}
+
+.control-btn:hover {
+  background: #e9ecef;
+  transform: translateY(-2px);
+}
+
+.control-btn.play-btn {
+  width: 50px;
+  height: 50px;
+  background: #3498db;
+  color: white;
+}
+
+.control-btn.play-btn:hover {
+  background: #2980b9;
+}
+
+.speed-control {
+  display: flex;
+  justify-content: center;
+}
+
+.speed-select {
+  padding: 6px 12px;
+  border: 1px solid #dee2e6;
+  border-radius: 4px;
+  background: white;
+  color: #2c3e50;
+  font-size: 0.9rem;
+  cursor: pointer;
+  outline: none;
+}
+
+.speed-select:hover {
+  border-color: #3498db;
+}
+
+@media (max-width: 768px) {
+  .time-display {
+    flex-direction: column;
+    gap: 8px;
+  }
+  
+  .progress-bar {
+    width: 100%;
+  }
+  
+  .time-display span {
+    text-align: center;
+  }
+}
